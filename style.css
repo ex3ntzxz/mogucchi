@@ -1,0 +1,933 @@
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Nunito:wght@400;700;800;900&display=swap');
+:root{--ink:#453b35;--muted:#9a8b7d;--cream:#fffaf0;--peach:#f4a78d;--orange:#e98d68;--green:#a9c6a0;--line:#eee2d1}
+*{box-sizing:border-box}body{margin:0;background:#eee5d8;color:var(--ink);font-family:'Nunito','DotGothic16',sans-serif;min-height:100vh;display:flex;justify-content:center}
+button{font:inherit;border:0;cursor:pointer}.app-shell{width:min(100%,440px);min-height:100vh;background:#fbf5e9;position:relative;padding:22px 20px 104px;overflow:hidden;box-shadow:0 0 40px #66513b16}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.eyebrow{font-size:9px;letter-spacing:2px;color:#b19c87;font-weight:900;margin:0 0 4px}.topbar h1{font-size:22px;margin:0;font-weight:900;letter-spacing:1px}.topbar h1 span{color:#e7a16f}.gen-pill,.tag{background:#f4e4cf;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:900;color:#9b785c;letter-spacing:.5px}
+.screen{display:none;animation:appear .25s ease}.screen.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero-card{background:#fffdf7;border:1px solid #f1e7d8;border-radius:25px;padding:17px 17px 19px;box-shadow:0 8px 20px #80674b0b;text-align:center}.hero-top{display:flex;justify-content:space-between;align-items:center}.mood{font-size:10px;color:#91a987;font-weight:800}.creature-wrap{height:190px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse,#f9e8d3 0%,#fffaf2 67%);border-radius:20px;margin-top:12px;overflow:hidden}.spark{position:absolute;color:#e9b16e;font-size:25px}.s1{left:22%;top:30px}.s2{right:22%;bottom:35px}.creature{position:relative;width:154px;height:142px;filter:drop-shadow(0 8px 1px #8a5d3b16);transform:translateY(4px);transition:.3s}.body{position:absolute;left:15px;top:25px;width:124px;height:105px;background:#b6c99d;border:5px solid #657d60;border-radius:46% 48% 42% 42%;box-shadow:inset -8px -7px #91ad82;image-rendering:pixelated}.ear{position:absolute;top:12px;width:34px;height:42px;background:#b6c99d;border:5px solid #657d60;z-index:0}.ear-left{left:27px;transform:rotate(-28deg);border-radius:70% 25% 55% 20%}.ear-right{right:27px;transform:rotate(28deg);border-radius:25% 70% 20% 55%}.eye{position:absolute;top:37px;width:9px;height:13px;background:#403b35;border-radius:50%}.eye-left{left:31px}.eye-right{right:31px}.cheek{position:absolute;top:58px;width:14px;height:7px;background:#e99488;border-radius:50%;opacity:.8}.cheek-left{left:15px}.cheek-right{right:15px}.mouth{position:absolute;top:58px;left:54px;width:12px;height:8px;border-bottom:3px solid #59463c;border-radius:50%}.feet{position:absolute;bottom:0;left:38px;display:flex;gap:37px}.feet i{display:block;width:23px;height:15px;background:#91ad82;border:4px solid #657d60;border-radius:40% 40% 50% 50%}
+#creature[data-form="fire"] .body,#creature[data-form="fire"] .ear{background:#e99b75;border-color:#9c5946}#creature[data-form="water"] .body,#creature[data-form="water"] .ear{background:#8ebdc5;border-color:#4d7d86}#creature[data-form="leaf"] .body,#creature[data-form="leaf"] .ear{background:#a9c88d;border-color:#617e4e}#creature[data-form="sweet"] .body,#creature[data-form="sweet"] .ear{background:#dca6c5;border-color:#96617e}#creature[data-form="dark"] .body,#creature[data-form="dark"] .ear{background:#a69bbd;border-color:#625875}
+.hero-card h2{font-size:20px;margin:10px 0 2px}.creature-caption{font-size:11px;color:#a49688;margin:0 0 16px}.stats-grid{display:grid;gap:12px;text-align:left}.stat-line{display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-bottom:5px}.stat-line b{color:#9b8b79}.meter{height:8px;background:#f1e9dd;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:60%;background:#efad91;border-radius:20px;transition:width .3s}.meter.growth i{background:#a9c6a0}
+.resource-card,.idle-card{margin-top:12px;padding:14px 15px;border:1px solid var(--line);background:#fffdf7;border-radius:17px;display:flex;justify-content:space-between;align-items:center}.resource-card>div{display:flex;align-items:center;gap:10px}.resource-icon{font-size:26px}.resource-card b,.idle-card b{display:block;font-size:12px}.resource-card small,.idle-card small{display:block;font-size:9px;color:#a39485;margin-top:3px}.resource-card strong{font-size:20px;color:#df936e}.resource-card strong small{display:inline;font-size:10px}.idle-card{background:#f2f0e8}.moon{font-size:26px;color:#b3a78c}.primary-btn{margin-top:14px;width:100%;padding:16px;border-radius:16px;background:#e99c7d;color:white;font-weight:900;font-size:13px;box-shadow:0 5px 0 #d78365}.primary-btn span{float:right;font-size:17px;line-height:13px}
+.section-heading{padding:8px 2px 16px}.section-heading h2{font-size:23px;margin:4px 0}.section-heading>p:last-child{font-size:11px;color:#a39485;margin:0}
+.food-list{display:grid;gap:10px}.food-item{background:#fffdf7;border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;align-items:center;gap:12px}.food-emoji{width:47px;height:47px;border-radius:14px;background:#f7eee1;display:grid;place-items:center;font-size:25px}.food-info{flex:1}.food-info b{font-size:12px;display:block}.food-info small{font-size:9px;color:#a39485}.food-item button{background:#e99c7d;color:white;border-radius:11px;padding:9px 12px;font-size:10px;font-weight:900}.food-item button:disabled{background:#ddd3c6;color:#a69b8e}.hint{font-size:9px;color:#a99a89;line-height:1.6;margin:14px 3px}
+.book-summary{background:#eaf0e4;border-radius:15px;padding:13px 15px;margin-bottom:13px;color:#71866a}.book-summary strong{font-size:20px;margin-right:6px}.book-summary span{font-size:10px}.evolution-map{display:grid;grid-template-columns:1fr 1fr;gap:10px}.evo-card{background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center;min-height:112px}.evo-card .mini{font-size:30px;display:block;margin:3px}.evo-card b{font-size:11px}.evo-card small{display:block;font-size:9px;color:#a39485;margin-top:3px}.evo-card.locked{opacity:.45;filter:grayscale(1)}
+.status-card{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:5px 15px}.status-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed #eee4d8;font-size:11px}.status-row:last-child{border:0}.status-row span{color:#a39485}.egg-card{display:flex;gap:12px;align-items:center;background:#f2eee3;padding:14px;border-radius:16px;margin-top:13px}.egg{font-size:33px}.egg-card b{font-size:11px}.egg-card p{font-size:9px;color:#9d9081;line-height:1.5;margin:4px 0 0}.sub-btn{display:block;margin:18px auto 0;background:transparent;color:#b4a392;font-size:10px;text-decoration:underline}
+.bottom-nav{position:absolute;bottom:0;left:0;width:100%;height:78px;background:#fffdf8;border-top:1px solid #eee5d9;display:flex;justify-content:space-around;padding:9px 8px 13px}.nav-item{background:transparent;color:#b5a797;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:65px}.nav-item span{font-size:22px;line-height:27px}.nav-item small{font-size:9px;font-weight:800}.nav-item.selected{color:#df936e}.toast{position:fixed;bottom:91px;left:50%;transform:translate(-50%,15px);background:#4f4940;color:#fff;padding:10px 16px;border-radius:20px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){body{padding:24px 0}.app-shell{min-height:850px;border-radius:28px}.bottom-nav{border-radius:0 0 28px 28px}}
+
+/* Shop UI */
+.shop-wallet{display:flex;justify-content:space-between;align-items:center;background:#f8e8c9;border:1px solid #efd9b2;border-radius:15px;padding:13px 15px;margin:0 0 12px;color:#8d6c3e;font-size:11px;font-weight:800}
+.shop-wallet strong{font-size:16px;color:#a96f32}
+.food-stock{color:#78916d!important;font-weight:800;margin-top:4px}
+.food-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.food-actions button{min-width:82px;padding:8px 9px;border-radius:10px;font-size:10px;font-weight:900;white-space:nowrap}
+.food-actions .buy-btn{background:#e9b45f;color:#fff}
+.food-actions .feed-btn{background:#e99c7d;color:#fff}
+.food-actions button:disabled{background:#e5ddd2;color:#a99e91;cursor:not-allowed}
+@media(max-width:360px){.food-item{gap:8px;padding:10px}.food-emoji{width:40px;height:40px;font-size:22px}.food-actions button{min-width:72px;padding:7px 6px}}
+
+/* ホーム画面のごはん選択 */
+.home-feed{margin-top:12px;background:#fffdf7;border:1px solid var(--line);border-radius:17px;padding:13px}
+.feed-heading b{display:block;font-size:12px}.feed-heading small{display:block;font-size:9px;color:#a39485;margin-top:3px}
+.home-food-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.home-food-item{display:flex;align-items:center;gap:6px;background:#faf3e8;border-radius:12px;padding:8px;min-width:0}
+.home-food-emoji{font-size:20px}.home-food-info{flex:1;min-width:0}.home-food-info b{display:block;font-size:9px;white-space:nowrap}.home-food-info small{display:block;font-size:8px;color:#a39485}
+.feed-btn{background:#e99c7d;color:white;border-radius:8px;padding:6px 8px;font-size:9px;font-weight:900;white-space:nowrap}
+.feed-btn:disabled,.buy-btn:disabled{background:#ded6cb;color:#a99f93}
+.shop-link{display:block;margin:11px auto 0;background:transparent;color:#d58c6d;font-size:10px;font-weight:900}
+.food-actions{display:flex;align-items:center;gap:5px}
+.buy-btn{background:#e99c7d;color:#fff;border-radius:9px;padding:8px 9px;font-size:9px;font-weight:900;white-space:nowrap}
+.food-stock{color:#a78e78!important}
+/* たまごの見た目 */
+.creature.is-egg{width:112px;height:138px;filter:drop-shadow(0 8px 1px #8a5d3b16)}
+.creature.is-egg .body{left:8px;top:10px;width:96px;height:119px;border-radius:48% 48% 46% 46%;background:linear-gradient(135deg,#fffdf1 0%,#f5e7c8 72%,#e8d6b5 100%);border:5px solid #b99c72;box-shadow:inset -8px -6px #e8d8ba}
+.creature.is-egg .ear,.creature.is-egg .feet,.creature.is-egg .eye,.creature.is-egg .cheek,.creature.is-egg .mouth{display:none}
+.creature.is-egg .body:after{content:"";position:absolute;left:18px;top:15px;width:19px;height:36px;background:#fffdf2;border-radius:50%;transform:rotate(25deg);opacity:.9}
+
+/* ===== Retro virtual-pet interface inspired by the user's reference ===== */
+body{background:#d7d2c3}
+.app-shell{background:#111;width:min(100%,450px);padding:10px 0 84px;min-height:100vh;box-shadow:0 0 35px #0003}
+.retro-brand{padding:3px 12px 8px;margin:0;color:#fff}
+.retro-brand .eyebrow{color:#a8bd9b}.retro-brand h1{font-size:17px;color:#fff}.retro-brand .gen-pill{background:#313d32;color:#e5e8d8}
+#home-screen{padding:0 0 12px;background:#111}
+.retro-top{display:flex;justify-content:space-between;gap:8px;padding:0 9px 8px}
+.condition-box{flex:1;background:#d9d7c6;border:3px solid #77745e;border-radius:10px;padding:5px 8px;box-shadow:inset 0 0 0 2px #f7f3df}
+.condition-row{display:flex;align-items:center;gap:5px;height:19px;color:#292820;font-size:10px;font-weight:900}
+.condition-row b{width:43px;white-space:nowrap}.condition-row strong{font-size:9px;min-width:42px;text-align:right}
+.tiny-meter{height:9px;background:#292b43;border:1px solid #5b5b57;border-radius:2px;flex:1;overflow:hidden}
+.tiny-meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2843bb,#5478e9)}
+.tiny-meter.red i{background:linear-gradient(90deg,#c9473d,#ef796b)}
+.coin-box{width:137px;background:#fff;border:3px solid #77745e;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;color:#111}
+.coin-box span{font-size:20px}.coin-box strong{font-family:monospace;font-size:19px;letter-spacing:-1px}
+.retro-field{height:270px;position:relative;overflow:hidden;background:linear-gradient(#8ab3bf 0 26%,#7c9a68 26% 32%,#87a95a 32% 100%);border-top:3px solid #4b4b3c;border-bottom:3px solid #333}
+.field-skyline{position:absolute;left:0;right:0;top:0;height:82px;background:linear-gradient(90deg,transparent 0 7%,#7d8e88 7% 10%,transparent 10% 61%,#83938d 61% 68%,transparent 68%);opacity:.75}
+.field-skyline:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#6d806c 0 22px,#82917b 22px 39px)}
+.retro-field:before{content:"";position:absolute;left:-25px;top:40px;width:125px;height:180px;background:#5b6944;border-radius:45% 55% 8% 8%;box-shadow:inset -14px 0 #46543a}
+.retro-field:after{content:"";position:absolute;left:0;right:0;bottom:0;height:55px;background:repeating-linear-gradient(170deg,transparent 0 17px,#76974e 18px 20px,transparent 21px 36px)}
+.sunflower{position:absolute;z-index:1;bottom:92px;width:5px;height:125px;background:#426d37;border-radius:4px}
+.sunflower:before{content:"";position:absolute;bottom:30px;left:-17px;width:22px;height:10px;background:#5f963e;border-radius:100% 0 100% 0;transform:rotate(20deg);box-shadow:20px -27px 0 -1px #6da34b}
+.sunflower:after{content:"";position:absolute;top:-4px;left:-12px;width:28px;height:28px;border-radius:50%;background:repeating-conic-gradient(#f4c43e 0 12deg,#e5a928 12deg 24deg);box-shadow:inset 0 0 0 7px #d99b25}
+.sunflower i{position:absolute;top:5px;left:-3px;width:11px;height:11px;background:#694a28;border-radius:50%;z-index:2}
+.sunflower b{position:absolute;bottom:-2px;left:-9px;width:20px;height:7px;background:#6b9b40;border-radius:100%}
+.sunflower-a{left:29%;height:123px}.sunflower-b{left:43%;height:128px}.sunflower-c{left:57%;height:116px}
+.pet-house{position:absolute;right:4px;bottom:40px;width:127px;height:145px;z-index:2}
+.house-body{position:absolute;bottom:0;right:5px;width:112px;height:102px;background:#d7bc82;border:5px solid #654c37;border-radius:5px 5px 10px 10px;box-shadow:inset -10px 0 #b79a67}
+.roof{position:absolute;top:0;right:-3px;width:129px;height:63px;background:#9b5e4a;clip-path:polygon(50% 0,100% 45%,94% 57%,50% 20%,6% 57%,0 45%);border-bottom:5px solid #684a37}
+.door{position:absolute;bottom:0;left:28px;width:52px;height:72px;background:#43372e;border:5px solid #826447;border-radius:28px 28px 0 0}
+.house-step{position:absolute;bottom:-9px;left:20px;width:89px;height:14px;background:#a7a69a;border:3px solid #77766b;border-radius:50%}
+.field-grass{position:absolute;color:#466d34;font-size:24px;z-index:1}.grass-a{left:8%;bottom:30px}.grass-b{left:69%;bottom:18px}.grass-c{left:18%;bottom:80px}
+.field-creature{position:absolute;z-index:4;left:42%;bottom:44px;transform:scale(.76);transform-origin:bottom center}
+.field-creature.is-egg{transform:scale(.72);bottom:37px}
+.retro-creature-info{position:relative;background:#080808;color:#fff;min-height:72px;padding:6px 13px 4px;display:flex;align-items:flex-start;justify-content:space-between}
+.creature-name-block b{display:block;font-size:18px;font-weight:900}.creature-name-block small{font-size:9px;color:#aaa}
+.condition-status{font-size:12px;font-weight:900}.condition-status strong{display:inline-block;background:#dbe9ef;color:#336e9a;border-radius:5px;padding:2px 10px;font-size:14px;margin-left:4px}
+.mini-icons{position:absolute;bottom:5px;left:18%;display:flex;gap:6px}.mini-icons span{background:#fff;color:#222;border-radius:5px;padding:2px 6px;font-size:15px}
+.satisfaction-panel{background:#161616;color:#eee;padding:5px 8px 8px;border-top:2px solid #aaa}
+.satisfaction-title{display:flex;align-items:center;gap:7px;color:#f1d47c;font-size:13px;font-weight:900;margin-bottom:6px}
+.satisfaction-meter{height:12px;flex:1;background:#34312b;border:2px solid #a79d7c;border-radius:4px;overflow:hidden}.satisfaction-meter i{display:block;height:100%;width:60%;background:linear-gradient(90deg,#c9b76c,#f0d783)}
+.satisfaction-title strong{font-size:10px;color:#fff;min-width:16px;text-align:right}
+.six-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px}
+.six-stat{display:grid;grid-template-columns:1fr 45px 18px;align-items:center;gap:4px;background:#514b3c;border:1px solid #786e55;border-radius:5px;padding:3px 6px;color:#f5e7c3;min-height:24px}
+.six-stat b{font-size:11px}.six-stat strong{font-family:monospace;font-size:12px;text-align:right;color:#fff}
+.stat-track{height:7px;background:#28251f;border:1px solid #95866b;border-radius:2px;overflow:hidden}.stat-track i{display:block;height:100%;background:linear-gradient(90deg,#a9c96d,#e5d77e)}
+.home-actions{padding:8px 9px;background:#111;color:#fff}
+.home-food-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.tiny-shop-link{background:#d8cba8;border:2px solid #81765f;border-radius:5px;color:#29251c;padding:3px 8px;font-size:10px;font-weight:900}
+.home-food-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.home-food-item{display:flex;align-items:center;gap:5px;background:#39372f;border:1px solid #70664e;border-radius:5px;padding:5px;min-width:0}
+.home-food-emoji{font-size:17px}.home-food-info{flex:1;min-width:0}.home-food-info b{font-size:9px;display:block;white-space:nowrap}.home-food-info small{font-size:8px;color:#d2c5a7}
+.feed-btn{font-size:9px;padding:5px 6px;border-radius:4px;background:#e6d5a3;color:#2d281d;font-weight:900}
+.feed-btn:disabled{background:#777;color:#bbb}
+.retro-idle{margin:7px 9px;background:#34342c;border:1px solid #70684f;color:#fff;padding:7px 10px}
+.bottom-nav{height:75px;background:#111;border-top:2px solid #777;gap:4px;padding:6px 5px 8px}
+.nav-item{background:linear-gradient(#e8f1ef,#7d9b9d);border:3px solid #4d6266;border-radius:10px;color:#172326;min-width:0;flex:1;gap:0;box-shadow:inset 0 0 0 2px #d9e5df}
+.nav-item span{font-size:20px;line-height:26px}.nav-item small{font-size:10px;font-weight:900}
+.nav-item.selected{background:linear-gradient(#fff2cb,#d4a75d);color:#3d2b16;border-color:#8b7049}
+#food-screen,#book-screen,#status-screen{padding:14px 16px 20px;background:#fbf5e9;min-height:calc(100vh - 110px)}
+@media(min-width:600px){.app-shell{border-radius:15px;min-height:900px}.bottom-nav{border-radius:0}.retro-field{height:310px}}
+
+/* Ver.0.5: shop and feeding controls made explicit and tappable */
+#food-screen .shop-wallet{display:flex!important;align-items:center;justify-content:space-between;margin:12px 0 14px;padding:12px 14px;background:#fff4d9;border:2px solid #c7aa70;border-radius:10px;color:#59452c}
+#food-screen .shop-wallet strong{font-size:18px;color:#a66b20}
+#food-screen .food-list{display:flex!important;flex-direction:column;gap:9px;width:100%}
+#food-screen .food-item{display:flex!important;align-items:center;gap:10px;width:100%;min-height:74px;padding:10px;background:#fff;border:2px solid #d8c8a8;border-radius:11px;box-sizing:border-box}
+#food-screen .food-emoji{display:grid;place-items:center;flex:0 0 42px;height:42px;background:#f7edda;border-radius:9px;font-size:25px}
+#food-screen .food-info{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+#food-screen .food-info b{font-size:13px;color:#443727}
+#food-screen .food-info small{font-size:10px;color:#89785f;line-height:1.35}
+#food-screen .food-actions{flex:0 0 auto}
+#food-screen .buy-btn{min-width:86px;min-height:38px;padding:8px 10px;background:#d98b55;color:#fff;border:2px solid #a9683e;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
+#food-screen .buy-btn:disabled{background:#c9c2b7;border-color:#aaa398;color:#777;cursor:not-allowed}
+#home-food-list .feed-btn{cursor:pointer;min-width:48px;min-height:30px}
+#home-food-list .feed-btn:disabled{cursor:not-allowed}
+button{touch-action:manipulation}
+
+/* Ver.0.6 - refrigerator feeding interaction */
+.fridge-button{position:absolute;z-index:8;left:12px;bottom:102px;width:62px;height:67px;border:3px solid #536b70;border-radius:13px;background:linear-gradient(135deg,#f8ffff,#a9c9cb);box-shadow:inset 0 0 0 2px #fff,0 3px 0 #39494b;color:#30484b;font-size:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer}
+.fridge-button small{font-size:9px;font-weight:900;line-height:13px}
+.fridge-button:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #fff,0 1px 0 #39494b}
+.fridge-overlay{position:fixed;inset:0;z-index:1000;background:#10100dcc;display:none;align-items:center;justify-content:center;padding:18px}
+.fridge-overlay.open{display:flex}
+.fridge-panel{width:min(100%,390px);max-height:min(82vh,650px);overflow:auto;background:#f8f0df;border:4px solid #665943;border-radius:17px;box-shadow:0 12px 35px #0008;padding:15px;color:#342d22}
+.fridge-heading{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #d5c6a8;padding-bottom:11px;margin-bottom:11px}
+.fridge-heading .eyebrow{font-size:9px;color:#9b8666;margin:0 0 2px}
+.fridge-heading h2{font-size:23px;margin:0;color:#463a29}
+.fridge-heading small{font-size:10px;color:#8a795f}
+.fridge-close{width:34px;height:34px;border-radius:50%;background:#e4d6bd;color:#4b3e2c;font-size:25px;line-height:1}
+.fridge-inventory{display:flex;flex-direction:column;gap:7px}
+.fridge-food-item{display:flex;align-items:center;gap:9px;padding:9px;background:#fffdf7;border:1px solid #d8c7a5;border-radius:10px}
+.fridge-food-emoji{width:35px;text-align:center;font-size:24px}
+.fridge-food-info{flex:1;min-width:0}
+.fridge-food-info b{display:block;font-size:12px}
+.fridge-food-info small{font-size:10px;color:#99866b}
+.fridge-feed-btn{padding:8px 10px;border-radius:7px;background:#d88c59;color:white;font-size:10px;font-weight:900;white-space:nowrap}
+.fridge-feed-btn:disabled{background:#d4cbbb;color:#938a7d}
+.fridge-shop-link{display:block;width:100%;margin-top:12px;padding:10px;border-radius:9px;background:#6c8460;color:#fff;font-size:12px;font-weight:900}
+.bottom-nav .nav-item{flex:1}
+
+/* Ver.0.7 - next-generation egg button in the育成 field */
+.hatch-button{position:absolute;z-index:9;left:54%;bottom:105px;min-width:76px;height:58px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:3px solid #8b7049;border-radius:11px;background:linear-gradient(135deg,#fff5d5,#e4bd73);box-shadow:inset 0 0 0 2px #fff8e8,0 3px 0 #5b4931;color:#4d3821;font-size:22px;font-weight:900;cursor:pointer}
+.hatch-button small{font-size:9px;line-height:13px;white-space:nowrap}
+.hatch-button:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #fff8e8,0 1px 0 #5b4931}
+.hatch-button[hidden]{display:none!important}
+
+/* Ver.0.8 - hatch button stacked under the refrigerator */
+.hatch-button{left:12px;bottom:25px;width:62px;min-width:62px;height:62px}
+
+/* Ver.0.8 - unique silhouettes and palettes for each evolved creature */
+#creature[data-form="mother"] .body{background:#a8cf79;border-color:#587c3d;border-radius:45% 45% 35% 35%;box-shadow:inset -9px -8px #78a957}
+#creature[data-form="mother"] .ear{background:#a8cf79;border-color:#587c3d;border-radius:80% 10% 70% 15%;height:48px}
+#creature[data-form="mother"] .body:after{content:"🌿";position:absolute;top:-22px;left:45px;font-size:25px}
+#creature[data-form="slender"] .body{left:30px;top:8px;width:94px;height:124px;border-radius:48% 48% 35% 35%;background:#8bd2df;border-color:#397e91;box-shadow:inset -9px -8px #5aa8ba}
+#creature[data-form="slender"] .ear{background:#8bd2df;border-color:#397e91;height:28px;width:25px}
+#creature[data-form="slender"] .feet{left:45px;gap:30px}
+#creature[data-form="slender"] .body:after{content:"〰";position:absolute;right:-22px;top:47px;color:#e4fbff;font-size:27px}
+#creature[data-form="stamina"] .body{background:#ef985c;border-color:#a84f2f;border-radius:38% 38% 30% 30%;height:112px;box-shadow:inset -9px -8px #d36b42}
+#creature[data-form="stamina"] .ear{background:#ef985c;border-color:#a84f2f;width:25px;height:35px}
+#creature[data-form="stamina"] .body:after{content:"💪";position:absolute;right:-22px;top:38px;font-size:23px}
+#creature[data-form="sweet"] .body{background:#f3b2d2;border-color:#a65f88;border-radius:50% 50% 43% 43%;box-shadow:inset -9px -8px #df8db9}
+#creature[data-form="sweet"] .ear{background:#f3b2d2;border-color:#a65f88;border-radius:50%;width:28px;height:28px}
+#creature[data-form="sweet"] .body:after{content:"🍒";position:absolute;top:-20px;left:46px;font-size:23px}
+#creature[data-form="spicy"] .body{background:#ee754e;border-color:#8e3829;border-radius:42% 42% 30% 30%;box-shadow:inset -9px -8px #c94e38}
+#creature[data-form="spicy"] .ear{background:#ee754e;border-color:#8e3829;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#creature[data-form="spicy"] .body:after{content:"♨";position:absolute;top:-25px;left:48px;color:#ffe2a3;font-size:28px}
+#creature[data-form="rich"] .body{background:#b6a0df;border-color:#68528f;border-radius:43% 43% 35% 35%;box-shadow:inset -9px -8px #8d77bd}
+#creature[data-form="rich"] .ear{background:#b6a0df;border-color:#68528f}
+#creature[data-form="rich"] .body:after{content:"👑";position:absolute;top:-26px;left:43px;font-size:27px}
+#creature[data-form="motherBloom"] .body{background:#f3c7a3;border-color:#b97850;border-radius:50% 50% 38% 38%}
+#creature[data-form="motherBloom"] .ear{background:#f3c7a3;border-color:#b97850}
+#creature[data-form="motherBloom"] .body:after{content:"🌼";position:absolute;top:-28px;left:43px;font-size:30px}
+#creature[data-form="slenderWave"] .body{left:34px;top:5px;width:86px;height:130px;background:#72c8d9;border-color:#267c99;border-radius:50% 50% 35% 35%}
+#creature[data-form="slenderWave"] .ear{display:none}
+#creature[data-form="slenderWave"] .body:after{content:"💧";position:absolute;top:-24px;left:32px;font-size:27px}
+#creature[data-form="staminaBolt"] .body{background:#f5c84e;border-color:#a8751f;border-radius:32% 32% 42% 42%;box-shadow:inset -9px -8px #e49b2d}
+#creature[data-form="staminaBolt"] .ear{background:#f5c84e;border-color:#a8751f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#creature[data-form="staminaBolt"] .body:after{content:"⚡";position:absolute;top:-25px;left:47px;font-size:28px}
+#creature[data-form="sweetBerry"] .body{background:#ed8da9;border-color:#a63d67;border-radius:48% 48% 50% 50%}
+#creature[data-form="sweetBerry"] .ear{background:#ed8da9;border-color:#a63d67;border-radius:50%}
+#creature[data-form="sweetBerry"] .body:after{content:"🍓";position:absolute;top:-26px;left:47px;font-size:27px}
+#creature[data-form="spicyDragon"] .body{background:#8eaa6b;border-color:#4b6735;border-radius:42% 42% 28% 28%}
+#creature[data-form="spicyDragon"] .ear{background:#8eaa6b;border-color:#4b6735;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#creature[data-form="spicyDragon"] .body:after{content:"🐉";position:absolute;top:-25px;left:45px;font-size:27px}
+#creature[data-form="richCrystal"] .body{background:#b9a4ed;border-color:#67509b;border-radius:38% 38% 40% 40%;box-shadow:inset -9px -8px #8d75c9}
+#creature[data-form="richCrystal"] .ear{background:#b9a4ed;border-color:#67509b}
+#creature[data-form="richCrystal"] .body:after{content:"💎";position:absolute;top:-25px;left:47px;font-size:27px}
+
+/* Ver.0.9: silhouettes redesigned so evolutions are not recolors of one mascot */
+/* Mother: low, leafy stump with broad leaf ears */
+#creature[data-form="mother"] .body{left:24px;top:42px;width:106px;height:88px;border-radius:28% 28% 38% 38%;clip-path:polygon(12% 5%,88% 5%,100% 38%,90% 100%,10% 100%,0 38%);box-shadow:inset -10px -8px #78a957}
+#creature[data-form="mother"] .ear{top:13px;width:48px;height:28px;border-radius:100% 0 100% 0;transform:rotate(-18deg)}
+#creature[data-form="mother"] .ear-right{transform:scaleX(-1) rotate(-18deg)}
+#creature[data-form="mother"] .body:before{content:"";position:absolute;top:-35px;left:43px;width:8px;height:32px;background:#557d43;border-radius:8px}
+#creature[data-form="mother"] .body:after{content:"";position:absolute;top:-48px;left:24px;width:45px;height:25px;background:#76b957;border:4px solid #557d43;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+/* Slender: long upright seal-like body, no ears, tail fin */
+#creature[data-form="slender"] .body{left:39px;top:8px;width:76px;height:126px;border-radius:48% 48% 35% 35%;clip-path:polygon(50% 0,85% 9%,100% 40%,88% 90%,70% 100%,30% 100%,12% 90%,0 40%,15% 9%);background:#8bd2df}
+#creature[data-form="slender"] .ear{display:none}
+#creature[data-form="slender"] .body:after{content:"";position:absolute;right:-17px;bottom:8px;width:35px;height:27px;background:#5aa8ba;border:4px solid #397e91;border-radius:0 100% 0 100%;transform:rotate(25deg)}
+#creature[data-form="slender"] .eye{top:48px}
+#creature[data-form="slender"] .cheek{top:68px}
+/* Stamina: broad-shouldered brawler with arms and thick feet */
+#creature[data-form="stamina"] .body{left:8px;top:32px;width:138px;height:96px;border-radius:38% 38% 25% 25%;clip-path:polygon(18% 0,82% 0,100% 25%,92% 100%,8% 100%,0 25%)}
+#creature[data-form="stamina"] .ear{top:34px;width:26px;height:46px;border-radius:35%;transform:rotate(-25deg)}
+#creature[data-form="stamina"] .ear-right{transform:rotate(25deg)}
+#creature[data-form="stamina"] .body:after{content:"";position:absolute;left:-17px;top:44px;width:26px;height:34px;background:#ef985c;border:5px solid #a84f2f;border-radius:40%}
+#creature[data-form="stamina"] .feet{left:25px;gap:55px}
+#creature[data-form="stamina"] .feet i{width:35px;height:19px}
+/* Sweet: pudding creature with flat custard base and topping */
+#creature[data-form="sweet"] .body{left:15px;top:42px;width:124px;height:88px;border-radius:48% 48% 12% 12%;clip-path:polygon(12% 0,88% 0,100% 85%,94% 100%,6% 100%,0 85%)}
+#creature[data-form="sweet"] .ear{display:none}
+#creature[data-form="sweet"] .body:before{content:"";position:absolute;top:-8px;left:8px;width:96px;height:25px;background:#754b3e;border-radius:50% 50% 25% 25%;border:3px solid #52352e}
+#creature[data-form="sweet"] .body:after{content:"";position:absolute;top:-23px;left:56px;width:13px;height:18px;background:#c94d69;border-radius:70% 70% 30% 30%}
+/* Spicy: little dragon, horns, wings and tail */
+#creature[data-form="spicy"] .body{left:24px;top:37px;width:106px;height:94px;border-radius:46% 46% 32% 32%;clip-path:polygon(10% 0,90% 0,100% 70%,75% 100%,25% 100%,0 70%)}
+#creature[data-form="spicy"] .ear{top:5px;width:22px;height:43px;clip-path:polygon(50% 0,100% 100%,0 80%);border-radius:0;transform:rotate(-14deg)}
+#creature[data-form="spicy"] .ear-right{transform:scaleX(-1) rotate(-14deg)}
+#creature[data-form="spicy"] .body:before{content:"";position:absolute;left:-31px;top:27px;width:35px;height:48px;background:#c94e38;clip-path:polygon(100% 0,0 25%,70% 100%);border:3px solid #8e3829}
+#creature[data-form="spicy"] .body:after{content:"";position:absolute;right:-25px;bottom:8px;width:37px;height:18px;background:#c94e38;border:4px solid #8e3829;border-radius:0 100% 0 100%;transform:rotate(15deg)}
+/* Rich: floating royal jellyfish with mantle and dangling tassels */
+#creature[data-form="rich"] .body{left:22px;top:25px;width:110px;height:82px;border-radius:50% 50% 30% 30%;clip-path:polygon(0 30%,12% 0,88% 0,100% 30%,88% 100%,70% 82%,50% 100%,30% 82%,12% 100%)}
+#creature[data-form="rich"] .ear{display:none}
+#creature[data-form="rich"] .body:before{content:"";position:absolute;top:-10px;left:30px;width:43px;height:25px;background:#e7c95b;clip-path:polygon(0 100%,0 25%,25% 55%,50% 0,75% 55%,100% 25%,100% 100%)}
+#creature[data-form="rich"] .feet{top:103px;bottom:auto;left:45px;gap:28px}
+#creature[data-form="rich"] .feet i{width:8px;height:30px;border-radius:0 0 8px 8px}
+/* Rare forms each get their own defining silhouette */
+#creature[data-form="motherBloom"] .body{left:20px;top:43px;width:114px;height:85px;border-radius:32% 32% 42% 42%;clip-path:polygon(0 30%,20% 0,80% 0,100% 30%,90% 100%,10% 100%)}
+#creature[data-form="motherBloom"] .ear{display:none}
+#creature[data-form="motherBloom"] .body:before{content:"";position:absolute;left:25px;top:-25px;width:55px;height:26px;background:#f4b1c9;border:4px solid #a65e7b;border-radius:50%}
+#creature[data-form="motherBloom"] .body:after{content:"✿";position:absolute;left:47px;top:-34px;color:#ffe78b;font-size:29px}
+#creature[data-form="slenderWave"] .body{left:44px;top:10px;width:66px;height:126px;border-radius:50% 50% 35% 35%;clip-path:polygon(50% 0,100% 22%,76% 100%,24% 100%,0 22%)}
+#creature[data-form="slenderWave"] .ear{display:none}
+#creature[data-form="slenderWave"] .body:after{content:"";position:absolute;right:-22px;top:57px;width:35px;height:35px;border:7px solid #d8f8ff;border-left-color:transparent;border-radius:50%}
+#creature[data-form="staminaBolt"] .body{left:24px;top:39px;width:108px;height:91px;clip-path:polygon(20% 0,80% 0,100% 35%,88% 100%,12% 100%,0 35%);border-radius:20%}
+#creature[data-form="staminaBolt"] .ear{top:0;width:28px;height:48px;clip-path:polygon(50% 0,100% 100%,0 75%)}
+#creature[data-form="staminaBolt"] .ear-right{transform:scaleX(-1)}
+#creature[data-form="staminaBolt"] .body:after{content:"⚡";position:absolute;top:27px;left:43px;font-size:33px;color:#fff3a0}
+#creature[data-form="sweetBerry"] .body{left:20px;top:34px;width:114px;height:98px;border-radius:48% 48% 42% 42%;clip-path:polygon(50% 0,62% 8%,90% 10%,100% 40%,88% 100%,12% 100%,0 40%,38% 8%)}
+#creature[data-form="sweetBerry"] .ear{display:none}
+#creature[data-form="sweetBerry"] .body:before{content:"";position:absolute;left:35px;top:-15px;width:39px;height:24px;background:#4b9851;clip-path:polygon(50% 0,65% 45%,100% 20%,80% 75%,50% 55%,20% 100%,25% 45%,0 20%)}
+#creature[data-form="spicyDragon"] .body{left:25px;top:38px;width:104px;height:92px;border-radius:43% 43% 28% 28%;clip-path:polygon(15% 0,85% 0,100% 70%,70% 100%,30% 100%,0 70%)}
+#creature[data-form="spicyDragon"] .ear{top:0;width:25px;height:47px;clip-path:polygon(50% 0,100% 100%,0 80%)}
+#creature[data-form="spicyDragon"] .ear-right{transform:scaleX(-1)}
+#creature[data-form="spicyDragon"] .body:before{content:"";position:absolute;right:-25px;top:47px;width:32px;height:34px;background:#5d8b68;border:4px solid #355c42;border-radius:0 100% 0 100%;transform:rotate(25deg)}
+#creature[data-form="richCrystal"] .body{left:20px;top:37px;width:114px;height:95px;clip-path:polygon(50% 0,88% 22%,100% 70%,72% 100%,28% 100%,0 70%,12% 22%);border-radius:10%}
+#creature[data-form="richCrystal"] .ear{display:none}
+#creature[data-form="richCrystal"] .body:before{content:"";position:absolute;left:38px;top:-25px;width:36px;height:37px;background:#e6f5ff;border:4px solid #6484bd;clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%)}
+#creature[data-form="richCrystal"] .body:after{content:"";position:absolute;right:-18px;top:42px;width:30px;height:45px;background:#8daeea;border:4px solid #6484bd;clip-path:polygon(50% 0,100% 35%,70% 100%,0 75%,0 25%)}
+/* keep facial features centered on each body */
+#creature[data-form="slender"] .eye-left,#creature[data-form="slenderWave"] .eye-left{left:22px}
+#creature[data-form="slender"] .eye-right,#creature[data-form="slenderWave"] .eye-right{right:22px}
+#creature[data-form="sweet"] .eye-left{left:32px}
+#creature[data-form="sweet"] .eye-right{right:32px}
+
+/* 1時間ごとに入れ替わる商店の更新タイマー */
+.shop-refresh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 13px;background:#f2ead8;border:1px solid #d8c8a8;border-radius:10px;color:#765d3b;font-size:11px;font-weight:800}
+.shop-refresh strong{font-size:17px;color:#b36e36;font-variant-numeric:tabular-nums}
+.shop-refresh small{flex-basis:100%;font-size:9px;color:#968267;font-weight:600}
+
+/* ===== Ver.1.0: もぐもんの食べもの世界をイメージした、やわらかマーケットUI ===== */
+:root{--market-ink:#514538;--market-muted:#9b8a72;--market-cream:#fff9e9;--market-leaf:#8cae70;--market-pink:#f2a18f;--market-orange:#e88b58;--market-line:#ead9b9}
+body{background:radial-gradient(circle at 15% 10%,#f8e9c8 0 8%,transparent 8.5%),radial-gradient(circle at 85% 75%,#dce9cb 0 9%,transparent 9.5%),#e9e4d3;color:var(--market-ink)}
+.app-shell{background:#fff9e9;width:min(100%,460px);padding:14px 0 94px;box-shadow:0 15px 55px #55452a24}
+.retro-brand{padding:8px 17px 12px;margin:0 0 7px;color:var(--market-ink);background:linear-gradient(135deg,#fff9e9,#f5e8cb);border-bottom:1px solid #eddfc3}
+.retro-brand .eyebrow{color:#9aaa78;letter-spacing:2.1px}.retro-brand h1{font-size:21px;color:#554734;letter-spacing:1px}.retro-brand h1 span{color:#e99a70}.retro-brand .gen-pill{background:#e6efd8;color:#688052;border:1px solid #cdddbb}
+#home-screen{padding:0 0 12px;background:#fff9e9}
+.retro-top{padding:5px 14px 10px}
+.condition-box{background:#fff;border:2px solid #e8d9bd;border-radius:15px;box-shadow:0 3px 0 #e5d7bd;padding:7px 9px}
+.condition-row{color:#645641;font-size:10px}.tiny-meter{height:10px;background:#f1eadb;border:1px solid #d8c9ad;border-radius:99px}.tiny-meter i{background:linear-gradient(90deg,#8bbf7a,#b7d77f);border-radius:99px}.tiny-meter.red i{background:linear-gradient(90deg,#efa07f,#f5c27c);border-radius:99px}
+.coin-box{background:#fff4d2;border:2px solid #e6c77e;border-radius:14px;box-shadow:0 3px 0 #ddc38a;color:#6b512d}
+.retro-field{height:278px;margin:0 12px;border:3px solid #9cba83;border-radius:24px;overflow:hidden;background:linear-gradient(#a9d8df 0 0%,#d2e9cf 55%,#a9c77d 56%,#82aa65 100%);box-shadow:inset 0 -12px #75995b,0 5px 0 #d8e4c5}
+.field-skyline{top:18px;height:70px;opacity:.22;border-radius:50%;background:#fff;filter:blur(1px)}
+.field-skyline:after{height:24px;background:linear-gradient(90deg,#91b67b 0 18%,transparent 18% 25%,#91b67b 25% 48%,transparent 48% 58%,#91b67b 58% 80%,transparent 80%)}
+.retro-field:before{left:-26px;top:82px;width:118px;height:115px;background:#78a66c;border-radius:55% 55% 20% 20%;box-shadow:inset -13px 0 #68965d}
+.retro-field:after{height:42px;background:repeating-linear-gradient(165deg,transparent 0 12px,#8db76b 13px 15px,transparent 16px 29px)}
+.sunflower{bottom:84px;background:#67944f}.sunflower:after{background:repeating-conic-gradient(#ffd56e 0 12deg,#f3b94e 12deg 24deg);box-shadow:inset 0 0 0 7px #b97d45}.sunflower i{background:#765039}
+.pet-house{right:5px;bottom:35px;transform:scale(.9);transform-origin:bottom right}.house-body{background:#f1c28b;border:4px solid #9b6c4a;box-shadow:inset -9px 0 #dda976}.roof{background:#d77c68}.door{background:#8d6046;border-color:#b98961}.house-step{background:#d4bd90;border-color:#9c875f}
+.field-creature{left:39%;bottom:42px;filter:drop-shadow(0 7px 0 #5b794633)}
+.fridge-button{left:10px;bottom:100px;border:2px solid #8baeb0;border-radius:15px;background:linear-gradient(145deg,#fff,#cce7e4);box-shadow:0 4px 0 #7a9d9e;color:#466c6b}
+.hatch-button{left:10px;bottom:25px;border:2px solid #d6ad66;border-radius:15px;background:linear-gradient(145deg,#fff5ce,#f0cd82);box-shadow:0 4px 0 #ad8951}
+.retro-creature-info{margin:10px 14px 0;padding:10px 12px;min-height:70px;background:#fff;border:1.5px solid #eadfc9;border-radius:17px;color:#584a3a;box-shadow:0 3px 0 #eadfc9}
+.creature-name-block b{font-size:17px;color:#554631}.creature-name-block small{color:#9b8a72}.condition-status{font-size:10px;color:#8b7c66}.condition-status strong{background:#e5f1dc;color:#62834e;border-radius:99px}
+.mini-icons span{background:#fff4d9;border:1px solid #ead9b9;color:#66513b;border-radius:8px}
+.satisfaction-panel{margin:9px 14px 0;padding:11px 12px 12px;background:#fff;border:1.5px solid #eadfc9;border-radius:17px;color:#594a37;box-shadow:0 3px 0 #eadfc9}
+.satisfaction-title{color:#826a3f}.satisfaction-meter{height:11px;background:#f1eadc;border:1px solid #dfd0b4;border-radius:99px}.satisfaction-meter i{border-radius:99px;background:linear-gradient(90deg,#f3b47f,#f5d16f)}.satisfaction-title strong{color:#6d5735}
+.six-stat{background:#f7f1e5;border:1px solid #e8dcc5;border-radius:9px;color:#67563e}.six-stat strong{color:#756047}.stat-track{background:#e8dfce;border:0;border-radius:99px}.stat-track i{border-radius:99px;background:linear-gradient(90deg,#9bc27d,#d5d982)}
+.retro-idle{margin:9px 14px 0;background:#eaf1df;border:1px solid #d4e1c4;border-radius:14px;color:#62784e;padding:10px 12px}.retro-idle small{color:#7e8c68}.moon{color:#d69a59}
+.bottom-nav{height:78px;background:#fffdf6;border-top:1px solid #eadfc9;box-shadow:0 -5px 20px #76603b0b;gap:5px;padding:8px 9px 12px}
+.nav-item{background:#f5f0e4;border:1px solid #e6dac3;border-radius:14px;color:#a99a82;box-shadow:none}.nav-item.selected{background:#e8f1dc;border:1px solid #c8dbb5;color:#607f4c;box-shadow:inset 0 -2px #c8dbb5}
+#food-screen,#book-screen,#status-screen{padding:18px 16px 22px;background:linear-gradient(180deg,#fff9e9,#f7f0df);min-height:calc(100vh - 120px)}
+.section-heading h2{color:#564733}.section-heading>p:last-child{color:#9a896f}
+/* Market header and shopkeeper */
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px}.market-heading h2{margin:3px 0 4px;font-size:23px;letter-spacing:.5px;color:#584630}.market-heading p:last-child{margin:0;color:#9a896f;font-size:10px}.market-stamp{flex:0 0 auto;padding:8px 10px;border:2px dashed #d6b77c;border-radius:13px;background:#fff2d6;color:#b37d3d;font-size:9px;text-align:center;line-height:1.25;transform:rotate(5deg)}.market-stamp b{font-size:11px}
+.shopkeeper-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:13px;border:1.5px solid #d7e0bd;border-radius:19px;background:linear-gradient(110deg,#eaf2d9,#f5f4df 70%,#fff1d7);box-shadow:0 4px 0 #dce5c9;overflow:hidden}.shopkeeper-art{position:relative;flex:0 0 72px;height:68px;display:grid;place-items:center;border-radius:17px;background:#fff9e9;border:1px solid #e3dfc4}.shopkeeper-face{font-size:17px;font-weight:900;color:#75885c;transform:translateY(3px)}.shopkeeper-leaf{position:absolute;top:1px;left:7px;font-size:17px;transform:rotate(-25deg)}.shopkeeper-bib{position:absolute;right:8px;bottom:2px;font-size:16px}.shopkeeper-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.shopkeeper-label{font-size:9px;font-weight:900;letter-spacing:1px;color:#8a9d6b}.shopkeeper-copy b{font-size:13px;color:#5d6846}.shopkeeper-copy small{font-size:10px;color:#8d8a69}.shopkeeper-sparkle{position:absolute;right:13px;top:8px;color:#e8b95c;font-size:19px}
+.market-wallet-row{display:flex;align-items:stretch;gap:8px;margin-bottom:10px}.market-wallet-row .shop-wallet{flex:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:10px 12px;background:#fff1cf;border:1.5px solid #ead49c;border-radius:13px;color:#806338}.market-wallet-row .shop-wallet strong{font-size:15px;color:#a86c32}.market-fridge-link{padding:8px 11px;border:1.5px solid #c9dcd5;border-radius:13px;background:#e8f4ef;color:#547d72;font-size:11px;font-weight:900;white-space:nowrap}
+.market-refresh-card{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:17px;border:1.5px solid #ead7b5;border-radius:15px;background:#fffdf6;box-shadow:0 3px 0 #efe4d1}.refresh-icon{flex:0 0 37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#fff0d2;font-size:20px}.refresh-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.refresh-copy b{font-size:11px;color:#705638}.refresh-copy small{font-size:9px;color:#a18e70;line-height:1.35}.market-refresh-card>strong{font-size:18px;color:#d18453;font-variant-numeric:tabular-nums;white-space:nowrap}
+.market-shelf-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 2px 10px}.market-shelf-heading span{font-size:8px;font-weight:900;letter-spacing:1.6px;color:#a5a875}.market-shelf-heading h3{font-size:15px;margin:3px 0 0;color:#5d4c35}.stock-count{padding:5px 9px;border-radius:99px;background:#edf2df;color:#718858;font-size:13px}.stock-count small{font-size:9px;color:#9aa985}
+#food-screen .market-food-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+#food-screen .market-food-card{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:194px;padding:10px 10px 11px;border:1.5px solid #eadfc9;border-radius:17px;background:linear-gradient(180deg,#fff 0%,#fffdf7 100%);box-shadow:0 3px 0 #e9dfcd;overflow:hidden;animation:marketPop .35s both;animation-delay:calc(var(--food-order)*.045s)}
+@keyframes marketPop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.market-food-top{display:flex;align-items:center;justify-content:space-between;gap:4px}.food-badge{padding:4px 7px;border-radius:99px;background:#edf3e4;color:#738a59;font-size:8px;font-weight:900}.food-rank{font-size:8px;color:#a99b83;font-weight:900}.food-rank.rank-rare{color:#c27b52}.food-rank.rank-feast{color:#ae8b39}
+#food-screen .market-food-emoji{display:grid;place-items:center;align-self:center;flex:0 0 70px;width:70px;height:70px;margin:6px 0 4px;border-radius:23px;background:radial-gradient(circle at 50% 38%,#fff 0,#f8f0df 74%);font-size:40px;filter:drop-shadow(0 4px 2px #8d76501a)}
+#food-screen .market-food-info{display:flex;flex-direction:column;gap:3px;min-height:42px;text-align:center}.market-food-info b{font-size:12px!important;color:#594936!important;line-height:1.35}.market-food-info small{font-size:9px!important;color:#a08d72!important;line-height:1.35}
+.market-food-bottom{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:9px}.market-food-bottom .food-stock{font-size:8px!important;text-align:center;color:#9c927f!important}
+#food-screen .market-food-card .buy-btn{width:100%;min-width:0;min-height:34px;padding:7px 4px;border:0;border-radius:10px;background:linear-gradient(180deg,#f2a47d,#e58c63);box-shadow:0 3px 0 #c87550;color:white;font-size:10px;font-weight:900}
+#food-screen .market-food-card .buy-btn:disabled{background:#d8d2c6;box-shadow:0 3px 0 #c4bcae;color:#8d877d}
+.market-footnote{margin:14px 3px 0;padding:10px 11px;border-radius:12px;background:#f0f1e3;color:#8b8b6e;font-size:9px;line-height:1.6}
+/* Refrigerator and remaining screens */
+.fridge-panel{background:#fff9e9;border:3px solid #c9d9c1;border-radius:23px;box-shadow:0 15px 40px #27352244}.fridge-heading{border-color:#e6dcc6}.fridge-heading h2{color:#594936}.fridge-food-item{border:1px solid #e8dfcd;border-radius:13px;background:#fff}.fridge-feed-btn{border-radius:10px;background:#e89a70}.fridge-shop-link{border-radius:12px;background:#89a76c}
+.book-summary,.status-card,.egg-card{border-radius:17px!important;border-color:#e8dcc5!important;box-shadow:0 3px 0 #eadfc9}.evo-card{border-radius:14px!important;border-color:#e8dcc5!important;background:#fffdf7!important}.evo-card.locked{background:#f2eee5!important}
+@media(max-width:370px){#food-screen .market-food-grid{gap:7px}#food-screen .market-food-card{padding:8px;min-height:190px}.market-heading h2{font-size:20px}.market-refresh-card{gap:7px;padding:9px}.market-refresh-card>strong{font-size:16px}}
+
+/* ===== Ver.1.1: もぐもんの食べもの世界 + 画面内完結レイアウト ===== */
+:root{
+ --world-cream:#fff6df;--world-brown:#67452f;--world-green:#78934e;
+ --world-line:#dfc99c;--world-pink:#e99583;--world-shadow:#6f4b2b20;
+}
+html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;min-height:0;align-items:center}
+.app-shell{
+ width:min(100%,480px);height:100dvh;min-height:0;max-height:100dvh;
+ padding:8px 0 70px;display:flex;flex-direction:column;overflow:hidden;
+ border:5px solid #73533b;border-radius:28px;
+ background:linear-gradient(180deg,#fff7df,#f5e7c7);
+ box-shadow:0 10px 0 #b38a5e,0 18px 50px #54371f25;
+}
+.topbar.retro-brand{flex:0 0 auto;min-height:45px;margin:0 10px 5px;padding:4px 9px 7px;border:0;border-bottom:2px dotted #d9bd8b;background:transparent}
+.topbar h1{font-size:19px;color:#68472e;letter-spacing:1px}
+.topbar h1 span{color:#e69b55}
+.eyebrow{color:#b58b58;font-size:8px;letter-spacing:1.5px}
+.gen-pill{padding:6px 10px;background:#e9d9b4;border:1px solid #d2b783;color:#805b37;font-size:9px}
+.screen{display:none;flex:1;min-height:0;width:100%;overflow:hidden;animation:appear .18s ease}
+.screen.active{display:block}
+#home-screen.active{display:grid;grid-template-rows:auto minmax(145px,1fr) auto auto auto;gap:7px;padding:3px 10px 7px}
+.retro-top{margin:0;padding:7px 9px;border:1px solid #e0c99d;border-radius:13px;background:#fff9e9;box-shadow:0 2px 0 #e8d6b5}
+.condition-box{gap:4px}.condition-row{grid-template-columns:43px 1fr 48px;gap:6px;font-size:9px}
+.tiny-meter{height:8px}.coin-box{padding:4px 8px;border-radius:9px;font-size:12px}
+.retro-field{height:auto;min-height:0;margin:0 2px;border:3px solid #8da96b;border-radius:20px;background:linear-gradient(#a9dce0 0 0%,#d8ebc8 55%,#9dbb70 56%,#729b52 100%);box-shadow:inset 0 -8px #64864b,0 3px 0 #d8e4c5}
+.field-skyline{top:8px;height:45px}.retro-field:before{top:55px;width:90px;height:90px}.retro-field:after{height:28px}
+.field-creature{left:39%;bottom:25px;transform:scale(.84);transform-origin:bottom center}
+.sunflower{transform:scale(.78);transform-origin:bottom center}.sunflower-a{left:20px;bottom:12px}.sunflower-b{right:20px;bottom:12px}.sunflower-c{right:78px;bottom:9px}
+.fridge-button{left:9px;bottom:70px;width:51px;height:53px;border:2px solid #617b7b;border-radius:11px;font-size:22px}
+.fridge-button small{font-size:8px;line-height:11px}
+.hatch-button{left:9px;bottom:10px;width:51px;min-width:51px;height:51px;border:2px solid #a27d48;border-radius:10px;font-size:19px}
+.hatch-button small{font-size:7px;line-height:10px}
+.retro-creature-info{margin:0 2px;padding:7px 10px;min-height:48px;border:1px solid #e2cda7;border-radius:13px;box-shadow:0 2px 0 #e8d9bd}
+.creature-name-block b{font-size:14px}.creature-name-block small{font-size:9px}.condition-status{font-size:9px}.mini-icons{gap:4px}.mini-icons span{width:22px;height:22px;font-size:12px}
+.satisfaction-panel{margin:0 2px;padding:7px 9px;border:1px solid #e2cda7;border-radius:13px;background:#fff9e9;box-shadow:0 2px 0 #e8d9bd}
+.satisfaction-title{font-size:10px;margin-bottom:5px}.satisfaction-meter{height:8px}.six-stats{gap:4px}.six-stat{min-height:20px;padding:2px 5px;grid-template-columns:1fr 34px 15px}.six-stat b{font-size:8px}.six-stat strong{font-size:9px}.stat-track{height:5px}
+.idle-card.retro-idle{margin:0 2px;padding:5px 9px;border:1px solid #c8b58e;border-radius:11px;background:#efe6ce;color:#684e31;min-height:34px}.retro-idle b{font-size:10px}.retro-idle small{font-size:8px;color:#987d58}.moon{font-size:18px;color:#9c885d}
+.bottom-nav{position:absolute;left:0;bottom:0;height:65px;padding:5px 8px 7px;gap:6px;background:#fff5dc;border-top:2px solid #dfc99c;box-shadow:0 -4px 12px #6f4b2b0c}
+.bottom-nav .nav-item{min-width:0;border:2px solid #d6bd8e;border-radius:12px;background:#f4e8c9;color:#92734e;box-shadow:inset 0 1px 0 #fff9e9}
+.bottom-nav .nav-item span{font-size:19px;line-height:22px}.bottom-nav .nav-item small{font-size:8px}
+.bottom-nav .nav-item.selected{background:#e8a16f;border-color:#b66e47;color:#fff9e9;box-shadow:inset 0 1px 0 #ffd6a7}
+.toast{bottom:75px;z-index:1200;background:#6d4a32;border:2px solid #e8c78f;box-shadow:0 4px 12px #54371f30}
+
+/* Market: five products fit on one screen without vertical scrolling */
+#food-screen.active{display:grid;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;gap:6px;padding:7px 10px 7px;background:linear-gradient(180deg,#fff6df,#f4e7c9);min-height:0}
+.market-heading{padding:2px 3px 3px;min-height:43px}.market-heading h2{font-size:19px;color:#68472e;margin:1px 0 2px}.market-heading p:last-child{font-size:8px}.market-stamp{padding:5px 7px;font-size:8px;border-color:#cba66b;background:#fff0c9}
+.shopkeeper-card{margin:0;padding:6px 9px;min-height:49px;border:1px solid #b6c78b;border-radius:13px;background:linear-gradient(100deg,#dce8b9,#f8edc9);box-shadow:0 2px 0 #c9d5a7}
+.shopkeeper-art{flex-basis:42px;height:38px;border-radius:12px;background:#fff4d7;border-color:#e3c98e}
+.shopkeeper-face{font-size:12px;color:#6b7141}.shopkeeper-leaf{font-size:11px;left:4px}.shopkeeper-bib{font-size:11px;right:4px}
+.shopkeeper-copy{gap:1px}.shopkeeper-label{font-size:7px}.shopkeeper-copy b{font-size:10px}.shopkeeper-copy small{font-size:8px}.shopkeeper-sparkle{font-size:13px;right:7px;top:3px}
+.market-wallet-row{margin:0;gap:6px}.market-wallet-row .shop-wallet{padding:6px 9px;border-radius:10px;font-size:9px}.market-wallet-row .shop-wallet strong{font-size:12px}.market-fridge-link{padding:5px 9px;border-radius:10px;font-size:9px}
+.market-refresh-card{margin:0;padding:6px 8px;gap:7px;border-radius:11px;box-shadow:0 2px 0 #efe4d1}.refresh-icon{flex-basis:27px;height:27px;border-radius:9px;font-size:15px}.refresh-copy{gap:1px}.refresh-copy b{font-size:9px}.refresh-copy small{font-size:7px}.market-refresh-card>strong{font-size:14px}
+.market-shelf-heading{margin:0 2px 4px;align-items:center}.market-shelf-heading span{font-size:7px}.market-shelf-heading h3{font-size:12px;margin-top:1px}.stock-count{padding:3px 7px;font-size:10px}
+#food-screen .market-food-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;gap:6px;min-height:0;overflow:hidden}
+#food-screen .market-food-card{min-height:0;height:100%;padding:6px 5px 7px;border:1.5px solid #dfc99c;border-radius:13px;background:linear-gradient(155deg,#fffdf5,#f8edda);box-shadow:0 2px 0 #e4d1ad;animation:marketPop .25s both}
+.market-food-top{gap:2px}.food-badge{padding:3px 5px;font-size:6px}.food-rank{font-size:7px}
+#food-screen .market-food-emoji{flex:0 0 39px;width:39px;height:39px;margin:3px 0;border-radius:13px;background:radial-gradient(circle,#fff 0,#f4e6c9 80%);font-size:26px}
+#food-screen .market-food-info{min-height:0;gap:2px}.market-food-info b{font-size:9px!important;line-height:1.2}.market-food-info small{font-size:7px!important;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.market-food-bottom{gap:3px;padding-top:4px}.market-food-bottom .food-stock{font-size:6px!important}.market-food-card .buy-btn{min-height:25px;padding:4px 2px;border-radius:8px;font-size:8px;box-shadow:0 2px 0 #c87550}
+.market-footnote{margin:0;padding:5px 7px;border-radius:9px;font-size:7px;line-height:1.3;background:#e8edcf;color:#71804f}
+
+/* Creature makeover: food-like, oddball little lifeforms with individual silhouettes */
+#creature{filter:drop-shadow(0 7px 0 #4e613833);animation:creatureBob 2.8s ease-in-out infinite}
+@keyframes creatureBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+#creature .body{border-width:4px;box-shadow:inset -9px -8px #00000018,inset 5px 5px #ffffff45,0 3px 0 #00000012;border-radius:43% 57% 49% 51%;}
+#creature .ear{border-width:4px;box-shadow:inset 3px 3px #ffffff40}
+#creature .eye{width:8px;height:11px;top:38px;box-shadow:0 0 0 2px #ffffff65}
+#creature .cheek{width:16px;height:9px;filter:blur(.2px)}
+#creature .mouth{width:14px;height:9px;border-bottom-width:3px}
+#creature .feet i{border-width:3px;box-shadow:inset 0 2px #ffffff55}
+#creature[data-form="leaf"] .body{background:radial-gradient(circle at 35% 25%,#d8e9a2,#93b95f 62%,#6d8c48);border-color:#536e38;border-radius:48% 52% 42% 58%}
+#creature[data-form="leaf"] .body:before{content:"";position:absolute;left:42px;top:-25px;width:28px;height:32px;background:#67944b;border:3px solid #42683b;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+#creature[data-form="mother"] .body{background:radial-gradient(circle at 35% 25%,#e2edaa,#9fbd65 65%,#708b46);border-color:#526e38}
+#creature[data-form="slender"] .body{background:radial-gradient(circle at 35% 25%,#d6f3e8,#78bdc5 68%,#498b98);border-color:#376e78}
+#creature[data-form="stamina"] .body{background:radial-gradient(circle at 35% 25%,#ffd29a,#e58a50 65%,#b85b37);border-color:#91472e}
+#creature[data-form="sweet"] .body{background:radial-gradient(circle at 35% 25%,#ffe0e5,#e7a0bd 65%,#bd6d91);border-color:#955270}
+#creature[data-form="spicy"] .body{background:radial-gradient(circle at 35% 25%,#ffd18e,#e46a49 65%,#aa3e30);border-color:#84392e}
+#creature[data-form="rich"] .body{background:radial-gradient(circle at 35% 25%,#e9d9ff,#a28acb 65%,#715a9b);border-color:#574475}
+#creature[data-form="motherBloom"] .body{background:radial-gradient(circle at 35% 25%,#fff0c2,#e9b78b 65%,#b77b58);border-color:#97613f}
+#creature[data-form="slenderWave"] .body{background:radial-gradient(circle at 35% 25%,#e0fbff,#80c9d9 65%,#478ca4);border-color:#3d7186}
+#creature[data-form="staminaBolt"] .body{background:radial-gradient(circle at 35% 25%,#fff0a7,#e6a34e 65%,#b66b35);border-color:#89512e}
+#creature[data-form="sweetBerry"] .body{background:radial-gradient(circle at 35% 25%,#ffe0ec,#df789f 65%,#a84770);border-color:#873b60}
+#creature[data-form="spicyDragon"] .body{background:radial-gradient(circle at 35% 25%,#ffd5a0,#d85b42 65%,#8f382e);border-color:#74312b}
+#creature[data-form="richCrystal"] .body{background:radial-gradient(circle at 35% 25%,#e5f5ff,#8eacd9 65%,#5c70a8);border-color:#485984}
+
+/* Remaining tabs also stay within the device viewport */
+#book-screen.active,#status-screen.active{display:flex;flex-direction:column;gap:7px;padding:8px 12px;background:linear-gradient(180deg,#fff6df,#f4e7c9);min-height:0}
+#book-screen .section-heading,#status-screen .section-heading{padding:2px 2px 4px;flex:0 0 auto}
+#book-screen .section-heading h2,#status-screen .section-heading h2{font-size:18px;margin:1px 0}
+#book-screen .section-heading>p:last-child,#status-screen .section-heading>p:last-child{font-size:8px}
+.book-summary{margin:0;padding:6px 10px;border:1px solid #d7dfb8;box-shadow:0 2px 0 #dce5c9}
+.book-summary strong{font-size:15px}.book-summary span{font-size:9px}
+.evolution-map{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;overflow:hidden}
+.evo-card{min-height:0;padding:4px 2px;border:1px solid #dfc99c;border-radius:10px;box-shadow:0 2px 0 #e8d9bd}
+.evo-card .mini{font-size:22px;margin:0}.evo-card b{font-size:8px;display:block;line-height:1.2}.evo-card small{font-size:6px;margin-top:2px;line-height:1.1}
+#status-screen .status-card{padding:2px 11px;border:1px solid #dfc99c;box-shadow:0 2px 0 #e8d9bd}
+#status-screen .status-row{padding:8px 0;font-size:9px}
+#status-screen .egg-card{margin:0;padding:8px 10px;border:1px solid #d9d0b6;box-shadow:0 2px 0 #e5ddc8}
+#status-screen .egg{font-size:25px}#status-screen .egg-card b{font-size:9px}#status-screen .egg-card p{font-size:8px;line-height:1.3}
+#status-screen .sub-btn{margin:0 auto;font-size:8px}
+
+/* Fridge is a compact overlay, not a scrollable page */
+.fridge-overlay{padding:10px}
+.fridge-panel{width:min(100%,430px);max-height:calc(100dvh - 28px);overflow:hidden;padding:10px;border:3px solid #9aaf75;border-radius:18px;background:#fff6df}
+.fridge-heading{padding-bottom:7px;margin-bottom:7px;border-color:#e0c99c}
+.fridge-heading h2{font-size:18px}.fridge-heading small{font-size:8px}.fridge-close{width:29px;height:29px;font-size:21px}
+.fridge-inventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:none;overflow:hidden}
+.fridge-food-item{min-width:0;display:grid;grid-template-columns:25px 1fr;grid-template-rows:auto auto;gap:1px 4px;padding:5px;border:1px solid #e1d0aa;border-radius:9px}
+.fridge-food-emoji{grid-row:1/3;width:25px;font-size:18px}.fridge-food-info b{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fridge-food-info small{font-size:7px}.fridge-feed-btn{grid-column:1/3;padding:4px 3px;font-size:8px;border-radius:7px}
+.fridge-shop-link{margin-top:7px;padding:8px;font-size:9px}
+
+@media(max-height:700px){
+ .app-shell{border-width:3px;padding-bottom:62px}.topbar.retro-brand{min-height:39px;margin-bottom:2px}
+ #home-screen.active{gap:5px;padding-top:1px}.retro-field{min-height:130px}.retro-creature-info{min-height:42px;padding:5px 8px}.satisfaction-panel{padding:5px 7px}.six-stat{min-height:18px}
+ .bottom-nav{height:58px;padding:4px 7px}.bottom-nav .nav-item span{font-size:17px;line-height:19px}
+ #food-screen.active{gap:4px;padding-top:4px}.market-heading{min-height:37px}.shopkeeper-card{min-height:43px}.market-refresh-card{padding:4px 7px}
+ #food-screen .market-food-emoji{flex-basis:32px;width:32px;height:32px;font-size:22px}
+ #food-screen .market-food-card .buy-btn{min-height:22px;font-size:7px}
+}
+@media(max-width:370px){
+ .app-shell{border-radius:18px}.market-heading h2{font-size:16px}.market-stamp{font-size:7px}
+ #food-screen .market-food-grid{gap:4px}.market-food-info b{font-size:8px!important}.market-food-info small{font-size:6px!important}
+ .fridge-inventory{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Shopkeeper is a tiny forest-food creature, not a text-only mascot */
+.shopkeeper-art{background:radial-gradient(circle at 50% 30%,#fff9e8,#f0e2b9)!important;border:1px solid #d6c28f!important}
+.shopkeeper-face{display:grid;place-items:center;width:34px;height:29px;padding-top:2px;border:2px solid #637c45;border-radius:46% 54% 48% 52%;background:radial-gradient(circle at 35% 25%,#dceba0,#9cb76a 70%);color:#4e6339;font-size:8px!important;letter-spacing:-1px;box-shadow:inset -3px -3px #6f914c55,0 2px 0 #70864d55}
+.shopkeeper-art:before{content:"";position:absolute;left:8px;top:6px;width:12px;height:17px;background:#80a75c;border:1px solid #5e8144;border-radius:100% 0 100% 0;transform:rotate(-28deg)}
+.shopkeeper-art:after{content:"";position:absolute;right:7px;top:5px;width:12px;height:17px;background:#a2bd6c;border:1px solid #668746;border-radius:0 100% 0 100%;transform:rotate(28deg)}
+
+/* Ver.1.2: one-screen layout polish */
+html, body { width:100%; height:100%; min-height:0; margin:0; overflow:hidden!important; overscroll-behavior:none; }
+body { height:100dvh; min-height:0; align-items:stretch; justify-content:center; }
+.app-shell { width:min(100vw,480px); height:100dvh; min-height:0; max-height:100dvh; flex:0 1 480px; overflow:hidden; border-radius:clamp(0px,3vw,26px); isolation:isolate; }
+.screen { min-height:0; max-height:100%; overflow:hidden!important; overscroll-behavior:none; }
+.screen.active, #home-screen.active, #food-screen.active, #book-screen.active, #status-screen.active { min-height:0; max-height:100%; }
+#home-screen.active { grid-template-rows:auto minmax(112px,1fr) auto auto auto; }
+#food-screen.active { grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; overflow:hidden!important; }
+#food-screen .market-food-grid { min-height:0; max-height:100%; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); overflow:hidden!important; }
+#food-screen .market-food-card { min-width:0; min-height:0; overflow:hidden; }
+#book-screen.active, #status-screen.active { min-height:0; max-height:100%; overflow:hidden!important; }
+.fridge-overlay { overflow:hidden!important; }
+.fridge-panel { max-height:min(86dvh,610px); overflow:hidden!important; display:flex; flex-direction:column; }
+.fridge-inventory { flex:1 1 auto; min-height:0; overflow:hidden!important; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); }
+.fridge-food-item { min-height:0; overflow:hidden; }
+button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.bottom-nav { z-index:30; }
+
+/* More grotesque, lumpy food-lifeform anatomy */
+#creature { width:170px; height:150px; transform:translateY(3px) scale(.92); filter:drop-shadow(0 9px 2px #33452c55) saturate(1.12); }
+#creature .body {
+ overflow:visible; border-width:5px!important; border-radius:54% 42% 49% 37%!important;
+ background-image:radial-gradient(ellipse at 28% 24%,#ffffff75 0 4%,transparent 5%),radial-gradient(ellipse at 74% 72%,#40502b30 0 7%,transparent 8%),radial-gradient(ellipse at 35% 78%,#26391e25 0 5%,transparent 6%)!important;
+ box-shadow:inset 8px 7px 0 #ffffff42,inset -12px -12px 0 #27351d35,inset 0 -20px 22px #24331c20,0 4px 0 #29391e55!important;
+}
+#creature .ear { z-index:2; filter:drop-shadow(0 3px 0 #27351d45); }
+#creature .eye {
+ z-index:5; width:13px!important; height:17px!important;
+ background:radial-gradient(circle at 35% 30%,#fff 0 13%,#211b19 16% 72%,#080707 74%)!important;
+ border:2px solid #45372d; border-radius:48% 52% 55% 45%; box-shadow:2px 2px 0 #fff8!important;
+}
+#creature .eye-left { transform:rotate(-13deg) scale(1.13); }
+#creature .eye-right { transform:rotate(17deg) scale(.78); }
+#creature .cheek { z-index:4; width:19px!important; height:12px!important; background:#a94e48!important; border:2px solid #713c36; border-radius:42% 58% 40% 60%; opacity:.9; }
+#creature .mouth { z-index:6; top:61px!important; left:53px!important; width:19px!important; height:13px!important; border:3px solid #4c2825!important; border-top:0!important; border-radius:20% 20% 60% 60%!important; background:#7d3035; transform:rotate(8deg); }
+.gross-details { position:absolute; inset:0; z-index:7; pointer-events:none; }
+.gross-eye {
+ position:absolute; left:82px; top:54px; width:18px; height:23px;
+ background:radial-gradient(circle at 38% 30%,white 0 12%,#171212 15% 67%,#050404 70%);
+ border:3px solid #553b32; border-radius:52% 48% 58% 42%; box-shadow:0 2px 0 #fff7; transform:rotate(23deg);
+}
+.gross-wart { position:absolute; display:block; width:12px; height:9px; background:radial-gradient(circle at 35% 25%,#d9e29b,#788d48 70%); border:2px solid #53673a; border-radius:58% 42% 62% 38%; box-shadow:inset -2px -2px #354b2b55,1px 2px 0 #fff5; }
+.wart-a { left:29px; top:88px; transform:rotate(-22deg); }
+.wart-b { right:29px; top:101px; width:8px; height:7px; }
+.gross-horn { position:absolute; top:11px; width:18px; height:30px; background:linear-gradient(90deg,#8b9860,#d5d59a 55%,#637744); border:3px solid #52623c; clip-path:polygon(50% 0,100% 100%,0 82%); filter:drop-shadow(1px 2px 0 #26351d66); }
+.horn-a { left:49px; transform:rotate(-25deg); }
+.horn-b { right:47px; top:18px; transform:rotate(28deg) scale(.72); }
+.gross-drool { position:absolute; left:74px; top:91px; width:7px; height:18px; background:linear-gradient(#b8e3a1,#6eaa72); border:2px solid #47764f; border-top:0; border-radius:0 0 70% 70%; transform:rotate(-12deg); box-shadow:1px 2px 0 #ffffff66; }
+.gross-tooth { position:absolute; left:61px; top:84px; width:8px; height:10px; background:#fff3d9; border:1px solid #6c5142; clip-path:polygon(0 0,100% 0,80% 100%,50% 72%,20% 100%); }
+.gross-tentacle { position:absolute; bottom:5px; width:18px; height:28px; background:#829d54; border:4px solid #526d3b; border-radius:45% 45% 55% 55%; box-shadow:inset 3px 0 #ffffff45,1px 3px 0 #34452d55; }
+.tentacle-a { left:20px; transform:rotate(22deg); }
+.tentacle-b { right:20px; transform:rotate(-26deg); height:22px; }
+#creature.is-egg .gross-details { display:none; }
+#creature.is-egg .body { border-radius:48% 52% 43% 57%!important; background:radial-gradient(ellipse at 32% 20%,#fffbe5,#d7c69c 70%,#8f7954)!important; }
+#creature.is-egg .ear,#creature.is-egg .feet,#creature.is-egg .eye,#creature.is-egg .cheek,#creature.is-egg .mouth { display:none; }
+#creature[data-form="mother"] .gross-wart,#creature[data-form="motherBloom"] .gross-wart { background:radial-gradient(circle at 30% 20%,#f3df9b,#79964b 70%); }
+#creature[data-form="slender"] .gross-drool,#creature[data-form="slenderWave"] .gross-drool { height:25px; background:linear-gradient(#e8ffff,#65bfd0); border-color:#3e8794; }
+#creature[data-form="stamina"] .gross-horn,#creature[data-form="staminaBolt"] .gross-horn { background:linear-gradient(90deg,#b85a37,#ffd18a,#91432d); }
+#creature[data-form="sweet"] .gross-drool,#creature[data-form="sweetBerry"] .gross-drool { background:linear-gradient(#ffd8ec,#d65e94); border-color:#934467; }
+#creature[data-form="spicy"] .gross-horn,#creature[data-form="spicyDragon"] .gross-horn { background:linear-gradient(90deg,#9b3b2c,#ffc27c,#772d27); }
+#creature[data-form="rich"] .gross-eye,#creature[data-form="richCrystal"] .gross-eye { box-shadow:0 0 0 4px #f5d77b,0 2px 0 #fff7; }
+
+/* Shopkeeper gets an uneven, many-eyed forest-creature face */
+.shopkeeper-face { position:relative; overflow:visible; border-radius:43% 57% 48% 52%!important; transform:rotate(-7deg); background:radial-gradient(circle at 30% 22%,#f0efb4,#91a75c 72%,#566b39)!important; box-shadow:inset -4px -4px #435b3455,0 2px 0 #52683c!important; }
+.shopkeeper-face span { position:absolute; left:10px; top:15px; color:#54352b; font-size:15px; font-weight:900; transform:rotate(8deg); }
+.keeper-eye { position:absolute; left:7px; top:9px; width:5px; height:8px; background:#201b18; border:1px solid #f7f0ce; border-radius:50%; }
+.keeper-eye.second { left:auto; right:7px; top:7px; width:7px; height:10px; }
+.market-heading,.shopkeeper-card,.market-wallet-row,.market-refresh-card,.market-shelf-heading,.market-footnote { min-width:0; }
+.market-heading h2 { line-height:1.2; }
+.market-food-info b { overflow-wrap:anywhere; }
+.market-food-card .buy-btn { width:100%; white-space:nowrap; }
+.fridge-food-item button { min-width:0; }
+@media(max-height:740px) {
+ .app-shell { padding-top:4px; padding-bottom:62px; }
+ .topbar.retro-brand { min-height:38px; margin-bottom:2px; }
+ #home-screen.active { grid-template-rows:auto minmax(100px,1fr) auto auto auto; gap:5px; }
+ .retro-field { border-radius:16px; }
+ .retro-creature-info { min-height:40px; padding:4px 8px; }
+ .satisfaction-panel { padding:5px 7px; }
+ .idle-card.retro-idle { min-height:29px; padding:3px 8px; }
+ .bottom-nav { height:58px; padding:3px 7px 5px; }
+ #food-screen.active { gap:4px; padding-top:4px; }
+ .shopkeeper-card { min-height:40px; }
+ .market-refresh-card { padding:4px 7px; }
+ #food-screen .market-food-emoji { width:32px; height:32px; flex-basis:32px; }
+}
+@media(max-width:360px) {
+ .app-shell { border-width:3px; }
+ #food-screen .market-food-grid { gap:4px; }
+ #food-screen .market-food-card { padding:4px 3px; }
+ .market-food-info b { font-size:8px!important; }
+ .market-food-info small { font-size:6px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+
+
+/* Ver.1.3 — soft, goofy food-creature look inspired by the broad "food monster" mood.
+   Remove the overly scary extra anatomy and bring back round, expressive silhouettes. */
+.gross-details { display:none !important; }
+#creature {
+  width: 158px;
+  height: 142px;
+  transform: translateY(3px) scale(.94);
+  filter: drop-shadow(0 7px 0 #4e613833);
+  animation: creatureBob 2.8s ease-in-out infinite;
+}
+#creature .body {
+  overflow: visible;
+  border-width: 4px !important;
+  border-radius: 46% 54% 48% 52% !important;
+  box-shadow: inset -9px -8px #00000018, inset 5px 5px #ffffff55, 0 3px 0 #00000012 !important;
+  background-image:
+    radial-gradient(ellipse at 28% 22%, #ffffff65 0 5%, transparent 6%),
+    radial-gradient(ellipse at 73% 76%, #35452b18 0 8%, transparent 9%) !important;
+}
+#creature .ear {
+  border-width: 4px !important;
+  box-shadow: inset 3px 3px #ffffff45;
+  filter: none;
+}
+#creature .eye {
+  z-index: 3;
+  width: 9px !important;
+  height: 12px !important;
+  border: 1px solid #55483b;
+  border-radius: 50% 50% 46% 54%;
+  background: #302820 !important;
+  box-shadow: 0 0 0 2px #ffffff70 !important;
+}
+#creature .eye-left { transform: rotate(-5deg) scale(1.04); }
+#creature .eye-right { transform: rotate(5deg) scale(.9); }
+#creature .cheek {
+  width: 15px !important;
+  height: 9px !important;
+  border: 0 !important;
+  border-radius: 50%;
+  background: #e98f91 !important;
+  opacity: .72;
+  filter: none;
+}
+#creature .mouth {
+  width: 12px !important;
+  height: 8px !important;
+  border-width: 0 0 3px 0 !important;
+  border-color: #5b3932 !important;
+  border-radius: 0 0 60% 60% !important;
+  background: transparent !important;
+  transform: rotate(2deg);
+}
+#creature .feet i {
+  border-width: 3px !important;
+  box-shadow: inset 0 2px #ffffff55;
+}
+#creature.is-egg .body {
+  border-radius: 48% 52% 43% 57% !important;
+}
+#creature.is-egg .ear,
+#creature.is-egg .feet,
+#creature.is-egg .eye,
+#creature.is-egg .cheek,
+#creature.is-egg .mouth { display:none; }
+
+/* Food-inspired little details: one sprout, freckles and a soft belly mark.
+   Each evolution keeps its own palette and silhouette from the original stylesheet. */
+#creature[data-form="leaf"] .body:before,
+#creature[data-form="mother"] .body:before,
+#creature[data-form="sweet"] .body:before {
+  content: "";
+  position: absolute;
+  left: 47px;
+  top: -17px;
+  width: 19px;
+  height: 23px;
+  border: 3px solid #4d783f;
+  border-radius: 100% 0 100% 0;
+  background: #82ad5b;
+  transform: rotate(-28deg);
+}
+#creature[data-form="sweet"] .body:before { background:#d88cab; border-color:#a75d7e; }
+#creature[data-form="stamina"] .body:before { content:"✦"; position:absolute; right:17px; top:17px; color:#fff0b0; font-size:16px; }
+#creature[data-form="spicy"] .body:before { content:"〰"; position:absolute; left:42px; top:-13px; color:#b75d3e; font-size:22px; transform:rotate(-18deg); }
+#creature[data-form="rich"] .body:after { content:"✧"; position:absolute; right:13px; top:16px; color:#fff0a8; font-size:17px; }
+
+/* A friendly, slightly odd shopkeeper instead of a horror-face icon. */
+.shopkeeper-face {
+  position: relative;
+  display: block;
+  width: 39px;
+  height: 35px;
+  padding: 0 !important;
+  border: 2px solid #657d49;
+  border-radius: 47% 53% 52% 48% !important;
+  background: radial-gradient(circle at 34% 25%, #e8efb4, #a3bd70 72%, #7d9957) !important;
+  box-shadow: inset -4px -4px #6f914c44, 0 2px 0 #70864d55 !important;
+  transform: rotate(-4deg);
+}
+.keeper-eye {
+  position:absolute;
+  top:11px;
+  width:4px;
+  height:6px;
+  border-radius:50%;
+  background:#3d3529;
+}
+.keeper-eye-left { left:9px; }
+.keeper-eye-right { right:9px; top:10px; }
+.keeper-mouth {
+  position:absolute;
+  left:16px;
+  top:20px;
+  width:8px;
+  height:5px;
+  border-bottom:2px solid #5d4635;
+  border-radius:50%;
+}
+.keeper-cheek {
+  position:absolute;
+  top:19px;
+  width:6px;
+  height:4px;
+  border-radius:50%;
+  background:#d98d83;
+  opacity:.7;
+}
+.keeper-cheek-left { left:5px; }
+.keeper-cheek-right { right:5px; }
+.shopkeeper-art { overflow: visible; }
+.creature-caption { display:block; max-width:150px; line-height:1.2; }
+
+/* Keep the no-scroll layout while allowing every panel to shrink within the viewport. */
+html, body { overflow:hidden !important; width:100%; height:100%; min-height:0; }
+.app-shell { height:100dvh; max-height:100dvh; min-height:0; overflow:hidden; }
+.screen, .screen.active { min-height:0; max-height:100%; overflow:hidden !important; }
+@media (max-height: 680px) {
+  #creature { transform:translateY(2px) scale(.82); }
+  .creature-caption { max-width:125px; font-size:8px; }
+  .shopkeeper-card { padding:8px 10px; margin-bottom:7px; }
+}
+
+/* Ver.1.4 — make the creature fully opaque so the field never shows through it. */
+#creature,
+#creature * {
+  opacity: 1 !important;
+}
+#creature .body {
+  background-color: #b6c99d !important;
+  background-image: radial-gradient(ellipse at 30% 22%, #dce9c7 0%, #b6c99d 48%, #8fae78 100%) !important;
+  background-blend-mode: normal !important;
+  border-color: #657d60 !important;
+}
+#creature .ear {
+  background-color: #b6c99d !important;
+  background-image: linear-gradient(145deg, #dce9c7 0%, #b6c99d 65%, #8fae78 100%) !important;
+  border-color: #657d60 !important;
+}
+#creature .feet i {
+  background-color: #91ad82 !important;
+  background-image: linear-gradient(145deg, #b6c99d, #91ad82) !important;
+  border-color: #657d60 !important;
+}
+#creature.is-egg .body {
+  background-color: #f5e7c8 !important;
+  background-image: linear-gradient(145deg, #fffdf1 0%, #f5e7c8 72%, #e8d6b5 100%) !important;
+  border-color: #b99c72 !important;
+}
+/* Keep each evolution's own solid palette while removing translucent overlays. */
+#creature[data-form="leaf"] .body { background-image: radial-gradient(circle at 35% 25%, #d8e9a2, #93b95f 62%, #6d8c48) !important; }
+#creature[data-form="mother"] .body,
+#creature[data-form="motherBloom"] .body { background-image: radial-gradient(circle at 35% 25%, #e2edaa, #9fbd65 65%, #708b46) !important; }
+#creature[data-form="slender"] .body,
+#creature[data-form="slenderWave"] .body { background-image: radial-gradient(circle at 35% 25%, #d6f3e8, #78bdc5 68%, #498b98) !important; }
+#creature[data-form="stamina"] .body,
+#creature[data-form="staminaBolt"] .body { background-image: radial-gradient(circle at 35% 25%, #ffd29a, #e58a50 65%, #b85b37) !important; }
+#creature[data-form="sweet"] .body,
+#creature[data-form="sweetBerry"] .body { background-image: radial-gradient(circle at 35% 25%, #ffe0e5, #e7a0bd 65%, #bd6d91) !important; }
+#creature[data-form="spicy"] .body,
+#creature[data-form="spicyDragon"] .body { background-image: radial-gradient(circle at 35% 25%, #ffd18e, #e46a49 65%, #aa3e30) !important; }
+#creature[data-form="rich"] .body,
+#creature[data-form="richCrystal"] .body { background-image: radial-gradient(circle at 35% 25%, #e9d9ff, #a28acb 65%, #715a9b) !important; }
+
+
+/* Ver.1.5 — responsive content area: prevent clipping on short and narrow screens.
+   The tab content can scroll vertically while the header and bottom navigation stay visible. */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden !important;
+}
+body {
+  height: 100dvh;
+  min-height: 0;
+  padding: 0 !important;
+  align-items: stretch;
+  justify-content: center;
+}
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, 480px);
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  padding: 10px 12px 0 !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: clamp(0px, 3vw, 26px);
+}
+.topbar.retro-brand {
+  flex: 0 0 auto;
+  min-height: 38px;
+  margin: 0 0 6px;
+}
+.screen {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  max-height: none !important;
+  box-sizing: border-box;
+  padding-bottom: 88px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.screen.active {
+  display: block;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+/* Home screen retains its grid arrangement, but its rows may extend and scroll. */
+#home-screen.active {
+  display: grid;
+  grid-template-rows: max-content max-content max-content max-content max-content !important;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 7px;
+}
+/* Keep the field at a comfortable size; do not squeeze other controls out of view. */
+#home-screen .retro-field {
+  height: 278px;
+  min-height: 220px;
+  flex: 0 0 auto;
+}
+#food-screen.active {
+  display: block;
+  padding-top: 8px !important;
+}
+#food-screen .market-food-grid {
+  max-height: none !important;
+  min-height: 0;
+  grid-template-rows: auto auto !important;
+  grid-auto-rows: minmax(130px, auto);
+  overflow: visible !important;
+  align-content: start;
+}
+#food-screen .market-food-card {
+  min-height: 130px;
+  height: auto;
+  overflow: visible;
+}
+#book-screen.active, #status-screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  overflow-y: auto !important;
+}
+#book-screen .evolution-map {
+  flex: 0 0 auto;
+  min-height: 0;
+  grid-template-rows: none !important;
+  grid-auto-rows: minmax(100px, auto);
+  overflow: visible !important;
+}
+#status-screen .status-card,
+#status-screen .egg-card,
+#status-screen .sub-btn {
+  flex: 0 0 auto;
+}
+.bottom-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 66px;
+  min-height: 66px;
+  box-sizing: border-box;
+  z-index: 30;
+  padding: 5px 8px max(7px, env(safe-area-inset-bottom));
+}
+.fridge-overlay {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.fridge-panel {
+  max-height: calc(100dvh - 32px) !important;
+  min-height: 0;
+  overflow: hidden !important;
+}
+.fridge-inventory {
+  min-height: 0;
+  max-height: 48dvh;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: minmax(64px, auto);
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-height: 740px) {
+  .app-shell { padding-top: 5px !important; }
+  .topbar.retro-brand { min-height: 34px; margin-bottom: 3px; }
+  .screen { padding-bottom: 78px !important; }
+  #home-screen .retro-field { height: 230px; min-height: 190px; }
+  .bottom-nav { height: 60px; min-height: 60px; padding-top: 3px; }
+  #food-screen .market-food-grid { grid-auto-rows: minmax(112px, auto); }
+  #food-screen .market-food-card { min-height: 112px; }
+}
+@media (max-width: 380px) {
+  .app-shell { padding-left: 8px !important; padding-right: 8px !important; }
+  #food-screen .market-food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: minmax(120px, auto); }
+  #food-screen .market-food-card { min-height: 120px; }
+  #book-screen .evolution-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) {
+  body { padding: 0 !important; }
+  .app-shell { height: 100dvh; min-height: 0; max-height: 100dvh; border-radius: 0; }
+}
+
+.screen-time-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dfc99c;
+  border-radius: 17px;
+  background: #fffdf7;
+  box-shadow: 0 3px 0 #eadfc9;
+}
+.screen-time-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.screen-time-heading b {
+  display: block;
+  font-size: 12px;
+}
+.screen-time-heading small {
+  display: block;
+  margin-top: 3px;
+  color: #998764;
+  font-size: 9px;
+}
+.screen-time-heading strong {
+  color: #b66e47;
+  font-size: 19px;
+  white-space: nowrap;
+}
+.screen-time-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 11px;
+}
+.screen-time-actions button {
+  min-height: 38px;
+  border-radius: 9px;
+  background: #f1e5cc;
+  color: #694d32;
+  border: 1px solid #dac49c;
+  font-size: 10px;
+  font-weight: 900;
+}
+#screen-time-settings {
+  background: #df936e;
+  color: #fff;
+  border-color: #c07958;
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5e9d2">
+  <title>すまほっち Ver.1.5 - もぐもんの森</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar retro-brand">
+      <div><p class="eyebrow">MY LITTLE CREATURE</p><h1>すまほっち <span>✦</span></h1></div>
+      <div class="gen-pill" id="generation">GEN 01</div>
+    </header>
+
+    <section class="screen active" id="home-screen">
+      <div class="retro-top">
+        <div class="condition-box">
+          <div class="condition-row"><b>けんこう</b><div class="tiny-meter"><i id="health-bar"></i></div><strong id="health-label">100/100</strong></div>
+          <div class="condition-row"><b>まんぷく</b><div class="tiny-meter red"><i id="fullness-bar"></i></div><strong id="fullness-label">60/100</strong></div>
+        </div>
+        <div class="coin-box"><span>🟡</span><strong id="field-coins">00000100</strong></div>
+      </div>
+
+      <div class="retro-field">
+        <div class="field-skyline"></div>
+        <div class="sunflower sunflower-a"><i></i><b></b><span></span></div>
+        <div class="sunflower sunflower-b"><i></i><b></b><span></span></div>
+        <div class="sunflower sunflower-c"><i></i><b></b><span></span></div>
+        <div class="pet-house"><div class="roof"></div><div class="house-body"><div class="door"></div></div><div class="house-step"></div></div>
+        <div class="field-grass grass-a">✦</div><div class="field-grass grass-b">✧</div><div class="field-grass grass-c">♣</div>
+        <button class="fridge-button" id="open-fridge" aria-label="冷蔵庫を開く" title="冷蔵庫">🧊<small>冷蔵庫</small></button>
+        <button class="hatch-button" id="hatch-button" type="button" hidden>🥚<small>たまご孵化</small></button>
+        <div id="creature" class="creature field-creature" data-form="egg" aria-label="もぐもん">
+          <div class="ear ear-left"></div><div class="ear ear-right"></div>
+          <div class="body"><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="cheek cheek-left"></div><div class="cheek cheek-right"></div><div class="mouth"></div></div>
+          <div class="feet"><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="retro-creature-info">
+        <div class="creature-name-block"><b id="creature-name">たまご</b><small id="stage-tag">たまご</small><small id="creature-caption" class="creature-caption">ごはんを食べると、たまごから孵化するよ！</small></div>
+        <div class="condition-status">健康状態 <strong id="mood">良好</strong></div>
+        <div class="mini-icons"><span id="favorite-food">🥚</span><span>🍀</span><span>⭐</span></div>
+      </div>
+
+      <div class="satisfaction-panel">
+        <div class="satisfaction-title"><b>まんぞく具合</b><div class="satisfaction-meter"><i id="satisfaction-bar"></i></div><strong id="satisfaction-label">60</strong></div>
+        <div class="six-stats" id="six-stats"></div>
+      </div>
+
+      <div class="idle-card retro-idle"><div><b>おやすみ時間</b><small id="idle-text">計測中…</small></div><span class="moon">☾</span></div>
+    </section>
+
+    <section class="screen market-screen" id="food-screen">
+      <div class="market-heading">
+        <div><p class="eyebrow">MOGUMON FOREST MARKET</p><h2>もぐもんの森のごはん屋</h2><p>森の奥で見つけた、おいしいごはんがいっぱい！</p></div>
+        <div class="market-stamp">OPEN<br><b>毎日営業</b></div>
+      </div>
+      <div class="shopkeeper-card">
+        <div class="shopkeeper-art" aria-hidden="true"><span class="shopkeeper-leaf">🌿</span><span class="shopkeeper-face" aria-hidden="true"><i class="keeper-eye keeper-eye-left"></i><i class="keeper-eye keeper-eye-right"></i><i class="keeper-mouth"></i><i class="keeper-cheek keeper-cheek-left"></i><i class="keeper-cheek keeper-cheek-right"></i></span><span class="shopkeeper-bib">🍄</span></div>
+        <div class="shopkeeper-copy"><span class="shopkeeper-label">きょうの店番</span><b>森のごはん屋へようこそ！</b><small>きょうのおすすめ、見ていってね！</small></div>
+        <span class="shopkeeper-sparkle">✦</span>
+      </div>
+      <div class="market-wallet-row">
+        <div class="shop-wallet"><span>🪙 もちコイン</span><strong id="shop-coins">100 コイン</strong></div>
+        <button class="market-fridge-link" type="button" id="market-fridge-link">🧊 冷蔵庫</button>
+      </div>
+      <div class="market-refresh-card">
+        <div class="refresh-icon">⏰</div>
+        <div class="refresh-copy"><b>つぎの品ぞろえチェンジ</b><small>13種類の中から、毎回5種類がやってくるよ！</small></div>
+        <strong id="shop-refresh-countdown">60:00</strong>
+      </div>
+      <div class="market-shelf-heading"><div><span>🍽️ TODAY'S MENU</span><h3>森でみつけたごちそう</h3></div><b class="stock-count">5 <small>/ 13</small></b></div>
+      <div class="food-list market-food-grid" id="food-list"></div>
+      <p class="market-footnote">品ぞろえは1時間ごとにチェンジ！おでかけ中も更新されるよ。</p>
+    </section>
+
+    <section class="screen" id="book-screen">
+      <div class="section-heading"><p class="eyebrow">CREATURE BOOK</p><h2>もぐもん図鑑</h2><p>出会ったもぐもんを記録しよう。</p></div>
+      <div class="book-summary"><strong id="book-count">1 / 6</strong><span>種類 発見！</span></div>
+      <div class="evolution-map" id="evolution-map"></div>
+    </section>
+
+    <section class="screen" id="status-screen">
+      <div class="section-heading"><p class="eyebrow">MY RECORD</p><h2>育成ステータス</h2><p>いまのもぐもんの記録。</p></div>
+      <div class="status-card">
+        <div class="status-row"><span>なまえ</span><b id="status-name">ぷにょ</b></div>
+        <div class="status-row"><span>世代</span><b id="status-gen">第1世代</b></div>
+        <div class="status-row"><span>進化段階</span><b id="status-stage">幼体</b></div>
+        <div class="status-row"><span>食べたごはん</span><b id="status-meals">0 回</b></div>
+        <div class="status-row"><span>累計放置時間</span><b id="status-idle">0 分</b></div>
+        <div class="status-row"><span>次の進化まで</span><b id="status-next">あと 3 回</b></div>
+      </div>
+      <div class="screen-time-card">
+        <div class="screen-time-heading">
+          <div><b>今日のスクリーンタイム</b><small id="screen-time-status">確認中…</small></div>
+          <strong id="screen-time-minutes">--分</strong>
+        </div>
+        <div class="screen-time-actions">
+          <button type="button" id="screen-time-refresh">更新</button>
+          <button type="button" id="screen-time-settings">権限を設定</button>
+        </div>
+      </div>
+      <div class="egg-card"><div class="egg">🥚</div><div><b>次世代へのバトン</b><p>最終進化すると、親の特徴を少し受け継いだ卵が生まれるよ。</p></div></div>
+      <button class="sub-btn" id="reset-btn">データをリセット</button>
+    </section>
+
+
+    <div class="fridge-overlay" id="fridge-overlay" aria-hidden="true">
+      <section class="fridge-panel" role="dialog" aria-modal="true" aria-labelledby="fridge-title">
+        <div class="fridge-heading">
+          <div><p class="eyebrow">MY FOOD STORAGE</p><h2 id="fridge-title">冷蔵庫</h2><small>買ったごはんをここから食べさせよう！</small></div>
+          <button class="fridge-close" id="close-fridge" aria-label="閉じる">×</button>
+        </div>
+        <div class="fridge-inventory" id="fridge-food-list"></div>
+        <button class="fridge-shop-link" id="fridge-to-shop">🛒 ごはん商店へ</button>
+      </section>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-screen="home-screen"><span>🏡</span><small>育成</small></button>
+      <button class="nav-item" data-screen="food-screen"><span>🛒</span><small>お店</small></button>
+      <button class="nav-item" data-screen="book-screen"><span>📖</span><small>図鑑</small></button>
+      <button class="nav-item" data-screen="status-screen"><span>⚙</span><small>その他</small></button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
